@@ -1,3 +1,5 @@
 # 웰빙내과의원 홈페이지 — 검색엔진과 AI 검색 로봇의 수집을 허용합니다
 User-agent: *
 Allow: /
+
+Sitemap: https://wellbeing-juyeop.co.kr/sitemap.xml

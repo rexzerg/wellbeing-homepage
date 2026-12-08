@@ -474,6 +474,14 @@ footer .meta{overflow-wrap:anywhere}
 .map .maplink .mapbtn{box-shadow:0 8px 20px rgba(20,40,30,.25)}
 #about-visit .map{min-height:380px}
 @media(max-width:760px){.map{min-height:320px}#about-visit .map{min-height:300px}}
+/* v33 수액실 사진 */
+.facsl{position:relative;display:block;overflow:hidden;font-size:13px!important}
+.facsl .trk{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.facsl .trk::-webkit-scrollbar{display:none}
+.facsl img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.facsl button{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--main);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.facsl .pv{left:8px}.facsl .nx{right:8px}
+.facsl .ct{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:2px 9px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -607,9 +615,9 @@ footer .meta{overflow-wrap:anywhere}
   <div class="eyebrow serif">Facility</div>
   <h2 class="serif">시설</h2>
   <div class="facs">
-    <div class="fac"><div class="ph2"></div><b>접수·대기실</b></div>
+    <div class="fac"><div class="ph2 facsl"><div class="trk"><img src="img/facility-reception-1.jpg" alt="웰빙내과의원 접수 데스크와 대기실" loading="lazy"><img src="img/facility-reception-2.jpg" alt="웰빙내과의원 접수 데스크 정면" loading="lazy"></div><button type="button" class="pv" aria-label="이전 사진">‹</button><button type="button" class="nx" aria-label="다음 사진">›</button><span class="ct">1 / 2</span></div><b>접수·대기실</b></div>
     <div class="fac"><div class="ph2"></div><b>진료실</b></div>
-    <div class="fac"><div class="ph2"></div><b>처치실</b></div>
+    <div class="fac"><div class="ph2 facsl" id="ivsl"><div class="trk"><img src="img/facility-iv-1.jpg" alt="웰빙내과의원 수액실 전경 — 커튼으로 나뉜 개별 칸" loading="lazy"><img src="img/facility-iv-2.jpg" alt="웰빙내과의원 수액실 2인실" loading="lazy"><img src="img/facility-iv-3.jpg" alt="웰빙내과의원 수액실 1인실" loading="lazy"></div><button type="button" class="pv" aria-label="이전 사진">‹</button><button type="button" class="nx" aria-label="다음 사진">›</button><span class="ct">1 / 3</span></div><b>수액실</b></div>
     <div class="fac"><div class="ph2"></div><b>인바디 측정</b></div>
   </div>
 </div></section>
@@ -787,5 +795,11 @@ const fmt=(v,d)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFracti
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);const el=e.target,n=+el.dataset.n,d=+el.dataset.d,pre=el.dataset.pre||'',t0=performance.now();
 (function f(now){const k=Math.min(1,(now-t0)/1400),v=n*(1-Math.pow(1-k,3));el.textContent=pre+fmt(k===1?n:v,d);if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.4});els.forEach(el=>o.observe(el))})();
 </script>
+<script>document.querySelectorAll('.facsl').forEach(function(s){var k=s.querySelector('.trk'),c=s.querySelector('.ct'),n=k.children.length;
+function cur(){return Math.round(k.scrollLeft/(k.clientWidth||1))}
+function go(i){i=(i+n)%n;k.scrollTo({left:i*k.clientWidth,behavior:'smooth'})}
+s.querySelector('.pv').addEventListener('click',function(){go(cur()-1)});
+s.querySelector('.nx').addEventListener('click',function(){go(cur()+1)});
+k.addEventListener('scroll',function(){c.textContent=(cur()+1)+' / '+n})});</script>
 </body>
 </html>
